@@ -14,7 +14,7 @@ Create reviewable voice-over audio for each language from your per-language scri
 | **What it does** | Create reviewable multilingual voice-over audio from scripts for each language, with deliberate casting, pronunciation and timing pilots, and delivery organized by market and segment. |
 | **Models** | MiniMax Voice Clone, ElevenLabs Voice Clone, MiniMax Speech 2.8 HD, MiniMax Speech 2.8 Turbo, Doubao Seed TTS 3.0, Doubao Seed TTS 2.0, ElevenLabs v4 Turbo, ElevenLabs v4 |
 | **Requirements** | Python 3.10+ and an agent that loads `SKILL.md` |
-| **Cost** | Free to install. Each render uses credits on your Beatra account, and paid steps run only when you ask for that exact render or approve its card. |
+| **Cost** | Free to install. New Beatra accounts include 600 starter credits (no card required, non-expiring). One-time purchases with no auto-renewal: Starter $9.90 (17,000 credits, 30 days) or non-expiring top-up packs from $5 (7,500 credits). Paid steps run only when you ask for that render or approve its price card. |
 | **Works with** | Claude Code, Cursor, Codex, Windsurf, Cline, OpenClaw |
 
 <p align="center"><img src="assets/cover.webp" width="800" alt="Cover image for a four-language voice-over sample: a dotted world map where voices from the United States, Spain, China and Japan meet in one waveform. AI-generated with Beatra."></p>
@@ -30,6 +30,12 @@ This repository is published automatically from [beatra-ai/beatra-skills](https:
 Also known as `multilingual-voiceover` (installed under the Beatra slug `ai-multilingual-dubbing`).
 
 ## Install
+
+Connect Beatra's remote MCP server directly (browser sign-in with standard MCP OAuth, or [device authorization](https://docs.beatra.ai/en/docs/agent-connect?utm_source=github&utm_medium=flagship&utm_campaign=multilingual-voiceover-skill) on SSH/containers):
+
+```bash
+claude mcp add --transport http beatra https://mcp.beatra.ai/mcp/voice
+```
 
 With the [`skills`](https://skills.sh) CLI:
 
@@ -99,7 +105,7 @@ Tested in clean-room CI: Antigravity CLI (2026-11-09).
 Ask your agent:
 
 ```text
-I have the Lumo launch line in four languages (./scripts/en.txt, zh.txt, es.txt, ja.txt). Cast one fitting voice per language, do a short pronunciation check first, then deliver the four reads in order.
+I have the Lumo launch scripts in four languages (./scripts/en.txt, zh.txt, es.txt, ja.txt). Cast one fitting voice per language, run a short pronunciation check first, then deliver all four reads in order with aligned .srt and .vtt subtitles.
 ```
 
 Prompt:
@@ -135,6 +141,13 @@ As of 2026-12-09. Live list: https://docs.beatra.ai/en/docs/models
 - **Files you can verify** — every file under `skills/` matches the release archive on cdn.beatra.ai byte for byte, checked by SHA-256 before each push; the only addition is `install-source.json`, which says the copy came from GitHub.
 - **Updates you control** — no self-updater; update with the tool you installed it with.
 - **Runs in your agent** — Claude Code, Cursor, Codex, Windsurf, Cline, OpenClaw.
+
+## Multi-chapter narration, aligned subtitles, and /v1 API automation
+
+- **Ordered multi-chapter & multilingual runs**: Run zero-credit preflight checks for character count, duration, and live credit quotes, then synthesize chapter files or per-language scripts in sequence with cross-segment context continuity.
+- **Aligned `SRT` / `VTT` subtitles at no extra credit charge**: Every speech synthesis output includes aligned `JSON`, `SRT`, and `VTT` subtitle files with zero extra subtitle charge.
+- **Optional `-14 LUFS` loudness normalization (paid)**: Broadcast loudness calibration (`-14 LUFS`, `-1 dBTP`) is available as a separate, explicitly confirmed paid finishing pass.
+- **Automate with the `/v1` REST API**: Once you lock in your voices and pacing in your coding agent, reuse the same `voice_id` and credit balance in automated pipelines via the [Beatra `/v1` REST API](https://docs.beatra.ai/en/docs/api-reference?utm_source=github&utm_medium=flagship&utm_campaign=multilingual-voiceover-skill).
 
 ## What you get
 

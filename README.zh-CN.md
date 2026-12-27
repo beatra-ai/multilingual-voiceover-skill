@@ -14,7 +14,7 @@
 | **能做什么** | 根据各语言口播稿制作多语言旁白音频，按市场选声，先试听读音、语气和时长，再按语言与片段清晰交付。 |
 | **底层模型** | MiniMax Voice Clone、ElevenLabs Voice Clone、MiniMax Speech 2.8 HD、MiniMax Speech 2.8 Turbo、Doubao Seed TTS 3.0、Doubao Seed TTS 2.0、ElevenLabs v4 Turbo、ElevenLabs v4 |
 | **运行要求** | Python 3.10+，以及能加载 `SKILL.md` 的 Agent |
-| **费用** | 安装免费。每次生成消耗 Beatra 账号积分，只有你明确要求这次生成或批准确认卡后才会付费。 |
+| **费用** | 安装免费。Beatra 新账号赠送 600 初始积分（不过期）。支持单次购买、不自动续费（国际站 Starter $9.90 含 17,000 积分/30 天，加量包 $5 起永不过期；中国站 ¥29 起）。仅在你明确要求该次生成或批准确认卡后才扣费。 |
 | **支持的 Agent** | Claude Code、Cursor、Codex、Windsurf、Cline、OpenClaw |
 
 <p align="center"><img src="assets/cover.webp" width="800" alt="四语配音样例的封面图：点阵世界地图上，来自美国、西班牙、中国和日本的声音汇成一条声波。由 Beatra AI 生成。"></p>
@@ -30,6 +30,12 @@
 该 Skill 也常被称为 `multilingual-voiceover`（安装名为 `ai-multilingual-dubbing`）。
 
 ## 安装
+
+直接连接 Beatra 远程 MCP 服务（支持标准 MCP OAuth 浏览器登录授权，SSH/容器环境可用[设备码连接](https://docs.beatra.cn/zh/docs/agent-connect?utm_source=github&utm_medium=flagship&utm_campaign=multilingual-voiceover-skill)）：
+
+```bash
+claude mcp add --transport http beatra https://mcp.beatra.ai/mcp/voice
+```
 
 使用 [`skills`](https://skills.sh) CLI：
 
@@ -133,6 +139,13 @@ Lumo 的上线文案我准备了四种语言（./scripts/en.txt、zh.txt、es.tx
 - **文件可以核验** — `skills/` 下的每个文件都与 cdn.beatra.ai 上的发布归档逐字节一致，每次推送前用 SHA-256 校验；另外只多一个 `install-source.json`，标明这份来自 GitHub。
 - **更新由你掌控** — 不含自更新程序；用安装时的工具更新。
 - **在你的 Agent 里运行** — Claude Code、Cursor、Codex、Windsurf、Cline、OpenClaw。
+
+## 多章节连续配音、对齐字幕与 /v1 API 自动化
+
+- **多章节与多语种批处理**：先用零积分预检校对字数、预计时长与实时积分报价，再按章节或语种顺序连续生成并保持上下文语气衔接。
+- **对齐字幕零额外积分**：语音合成默认附带词句级时间轴对齐的 `JSON`、`SRT` 与 `VTT` 字幕文件，不额外扣费。
+- **可选 `-14 LUFS` 响度标准化（付费）**：需要对齐播客或视频平台响度标准时，可单独确认执行付费 `-14 LUFS` 音频后处理。
+- **转 `/v1` REST API 自动化**：在 Agent 中定好音色与参数后，可直接通过 [Beatra `/v1` REST API](https://docs.beatra.cn/zh/docs/api-reference?utm_source=github&utm_medium=flagship&utm_campaign=multilingual-voiceover-skill) 接入自有脚本或内容流水线批量调用。
 
 ## 你能得到什么
 
